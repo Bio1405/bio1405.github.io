@@ -1,14 +1,440 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mehdi Ghabooli | Academic Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic website of Mehdi Ghabooli, researcher in agricultural biotechnology and plant-microbe interactions.">
+  <meta name="theme-color" content="#172b3a">
+  <title>Mehdi Ghabooli | Plant-Microbe Interactions</title>
+
+  <style>
+    :root {
+      --navy: #172b3a;
+      --green: #23745c;
+      --light: #f3f7f5;
+      --text: #263b45;
+      --muted: #687b80;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.75;
+      background: var(--white);
+    }
+
+    body[data-lang="fa"] {
+      direction: rtl;
+      text-align: right;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body[data-lang="en"] .fa { display: none !important; }
+    body[data-lang="fa"] .en { display: none !important; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e8eeeb;
+    }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .language {
+      border: 1px solid #dce7e1;
+      background: var(--light);
+      color: var(--navy);
+      border-radius: 20px;
+      padding: 7px 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #172b3a, #245c53);
+      color: white;
+      padding: 95px 0;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: #b7dfc9;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 55px);
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #e0ebe6;
+      font-size: 17px;
+    }
+
+    .hero-graphic {
+      width: 230px;
+      height: 230px;
+      border: 1px solid #92c3a9;
+      border-radius: 50%;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      font-size: 70px;
+      background: radial-gradient(circle, #39866b, #214b49);
+      box-shadow: 0 0 70px #74b99b33;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      background: #d7eddf;
+      color: #174536;
+      font-weight: 700;
+    }
+
+    section { padding: 65px 0; }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-top: 0;
+      margin-bottom: 28px;
+    }
+
+    .about { background: var(--light); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid #e4ece7;
+      border-radius: 12px;
+      padding: 24px;
+      background: white;
+    }
+
+    .card h3 { color: var(--green); }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .simple-panel {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 20px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: white;
+    }
+
+    .contact .section-title { color: white; }
+    .contact .section-intro { color: #d5e0dc; }
+
+    footer {
+      background: #10212d;
+      color: #cbd6d1;
+      text-align: center;
+      padding: 22px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 750px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      .hero-graphic { width: 150px; height: 150px; }
+      .cards { grid-template-columns: 1fr; }
+      nav { gap: 12px; }
+    }
+  </style>
 </head>
-<body>
-    <h1>Welcome to Mehdi Ghabooli's Academic Website</h1>
-    <p>Research in Agricultural Biotechnology and Plant-Microbe Interactions.</p>
-    <p>Website under development.</p>
+
+<body data-lang="en">
+
+<header>
+  <div class="container topbar">
+    <div class="brand">
+      MEHDI GHABOOLI
+      <small>Agricultural Biotechnology & Plant-Microbe Interactions</small>
+    </div>
+
+    <nav>
+      <a href="#home"><span class="en">Home</span><span class="fa">خانه</span></a>
+      <a href="#about"><span class="en">About</span><span class="fa">درباره من</span></a>
+      <a href="#research"><span class="en">Research</span><span class="fa">پژوهش‌ها</span></a>
+      <a href="#publications"><span class="en">Publications</span><span class="fa">مقالات</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="fa">پروژه‌ها</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="fa">تماس</span></a>
+      <button class="language" onclick="setLanguage()">
+        <span class="en">فارسی</span>
+        <span class="fa">English</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="en">ACADEMIC RESEARCH & SCIENTIFIC DISCOVERY</span>
+          <span class="fa">پژوهش دانشگاهی و کشف علمی</span>
+        </div>
+
+        <h1>
+          <span class="en">Understanding Plant-Microbe Interactions</span>
+          <span class="fa">شناخت تعاملات گیاه و میکروارگانیسم</span>
+        </h1>
+
+        <p>
+          <span class="en">
+            Exploring the role of beneficial fungi, plant nutrition,
+            and molecular mechanisms of plant responses to environmental stress.
+          </span>
+          <span class="fa">
+            بررسی نقش قارچ‌های مفید، تغذیه گیاه و سازوکارهای مولکولی
+            پاسخ گیاهان به تنش‌های محیطی.
+          </span>
+        </p>
+
+        <a class="button" href="#research">
+          <span class="en">Explore Research</span>
+          <span class="fa">مشاهده زمینه‌های پژوهشی</span>
+        </a>
+      </div>
+
+      <div class="hero-graphic" aria-hidden="true">🌱</div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="en">About Me</span>
+        <span class="fa">درباره من</span>
+      </h2>
+
+      <p class="section-intro">
+        <span class="en">Academic background and research interests</span>
+        <span class="fa">سوابق علمی و علایق پژوهشی</span>
+      </p>
+
+      <p>
+        <span class="en">
+          I am a researcher in Agricultural Biotechnology with a PhD
+          and a long-standing interest in plant-microbe interactions.
+          My research focuses particularly on fungal endophytes,
+          plant physiology, and the molecular and biochemical mechanisms
+          underlying plant growth and stress responses.
+        </span>
+        <span class="fa">
+          من پژوهشگر بیوتکنولوژی کشاورزی و دارای مدرک دکتری هستم
+          و سال‌ها در زمینه تعاملات گیاه و میکروارگانیسم فعالیت کرده‌ام.
+          تمرکز پژوهشی من به‌ویژه بر قارچ‌های اندوفیت، فیزیولوژی گیاه
+          و سازوکارهای مولکولی و بیوشیمیایی رشد و پاسخ گیاه به تنش‌هاست.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="en">Research Interests</span>
+        <span class="fa">محورهای پژوهشی</span>
+      </h2>
+
+      <p class="section-intro">
+        <span class="en">Main areas of scientific research</span>
+        <span class="fa">زمینه‌های اصلی فعالیت علمی</span>
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Fungal Endophytes</h3>
+          <p>
+            <span class="en">
+              Plant associations with Serendipita indica and
+              Colletotrichum tofieldiae.
+            </span>
+            <span class="fa">
+              بررسی ارتباط گیاهان با قارچ‌های Serendipita indica
+              و Colletotrichum tofieldiae.
+            </span>
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Plant Nutrition</h3>
+          <p>
+            <span class="en">
+              Microbial contributions to plant nutrient acquisition
+              and nutritional homeostasis.
+            </span>
+            <span class="fa">
+              نقش میکروارگانیسم‌ها در جذب عناصر غذایی و
+              تعادل تغذیه‌ای گیاه.
+            </span>
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Environmental Stress</h3>
+          <p>
+            <span class="en">
+              Physiological, biochemical, and molecular responses
+              of plants to environmental stresses.
+            </span>
+            <span class="fa">
+              بررسی پاسخ‌های فیزیولوژیک، بیوشیمیایی و مولکولی
+              گیاهان به تنش‌های محیطی.
+            </span>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="publications">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="en">Scientific Publications</span>
+        <span class="fa">مقالات علمی</span>
+      </h2>
+      <p>
+        <span class="en">
+          A selected collection of peer-reviewed publications,
+          research articles, and scientific contributions will be presented here.
+        </span>
+        <span class="fa">
+          مجموعه‌ای از مقالات داوری‌شده، دستاوردهای پژوهشی و
+          مشارکت‌های علمی در این قسمت معرفی خواهد شد.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="en">Research Projects & Grants</span>
+        <span class="fa">پروژه‌های پژوهشی و حمایت‌های مالی</span>
+      </h2>
+      <div class="simple-panel">
+        <p>
+          <span class="en">
+            Information about ongoing and completed research projects,
+            international collaborations, and research funding will be added here.
+          </span>
+          <span class="fa">
+            اطلاعات مربوط به پروژه‌های در حال اجرا و تکمیل‌شده،
+            همکاری‌های بین‌المللی و حمایت‌های مالی پژوهشی در این قسمت قرار خواهد گرفت.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="en">Contact & Collaboration</span>
+        <span class="fa">ارتباط و همکاری علمی</span>
+      </h2>
+      <p class="section-intro">
+        <span class="en">
+          Interested in research collaboration, academic exchange,
+          or student opportunities? Please get in touch.
+        </span>
+        <span class="fa">
+          برای همکاری‌های پژوهشی، تبادل علمی و فرصت‌های دانشجویی
+          می‌توانید از طریق اطلاعات تماس این وب‌سایت ارتباط برقرار کنید.
+        </span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Mehdi Ghabooli | Academic Research Website
+</footer>
+
+<script>
+  function setLanguage() {
+    const current = document.body.dataset.lang;
+    const next = current === "en" ? "fa" : "en";
+
+    document.body.dataset.lang = next;
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
+  }
+</script>
+
 </body>
 </html>
