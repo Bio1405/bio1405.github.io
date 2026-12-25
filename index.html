@@ -1,440 +1,570 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Academic website of Mehdi Ghabooli, researcher in agricultural biotechnology and plant-microbe interactions.">
-  <meta name="theme-color" content="#172b3a">
-  <title>Mehdi Ghabooli | Plant-Microbe Interactions</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c34">
+  <meta name="description" content="Mehdi Ghabooli — Agricultural Biotechnology researcher working on plant–microbe interactions, fungal endophytes, molecular regulation and plant stress responses.">
+  <meta property="og:title" content="Mehdi Ghabooli | Plant–Microbe Interactions">
+  <meta property="og:description" content="Research in agricultural biotechnology, fungal endophytes and plant biology.">
+  <meta property="og:type" content="website">
+  <title>Mehdi Ghabooli | Plant–Microbe Interactions</title>
   <style>
     :root {
-      --navy: #172b3a;
-      --green: #23745c;
-      --light: #f3f7f5;
-      --text: #263b45;
-      --muted: #687b80;
-      --white: #ffffff;
+      --forest: #183c34;
+      --forest-deep: #102b26;
+      --leaf: #5e8a70;
+      --sage: #dce8df;
+      --cream: #f7f7f2;
+      --paper: #fffefa;
+      --ink: #20332f;
+      --muted: #65756f;
+      --line: #e2e8e1;
+      --gold: #c9a66b;
+      --shadow: 0 18px 48px rgba(24,60,52,.10);
+      --radius: 18px;
+      --max: 1160px;
     }
-
     * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      color: var(--text);
-      line-height: 1.75;
-      background: var(--white);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-
     body[data-lang="fa"] {
       direction: rtl;
       text-align: right;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      line-height: 2;
     }
-
-    body[data-lang="en"] .fa { display: none !important; }
+    .fa { display: none !important; }
     body[data-lang="fa"] .en { display: none !important; }
-
+    body[data-lang="fa"] .fa { display: inline !important; }
+    body[data-lang="fa"] .fa.block { display: block !important; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
     a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .skip {
+      position: absolute; inset-inline-start: -9999px; top: 8px;
+      background: white; color: var(--forest); padding: 10px 14px; z-index: 99;
     }
-
-    header {
-      background: var(--white);
-      border-bottom: 1px solid #e8eeeb;
+    .skip:focus { inset-inline-start: 12px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,254,250,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226,232,225,.9);
     }
-
-    .topbar {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 14px 0;
+    .header-inner {
+      min-height: 82px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
     }
-
-    .brand {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--navy);
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: grid; place-items: center; color: #fff;
+      background: var(--forest); font-family: Georgia, serif;
+      font-size: 19px; letter-spacing: -1px;
     }
-
-    .brand small {
-      display: block;
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--muted);
+    .brand-name { font-size: 15px; font-weight: 750; letter-spacing: .12em; color: var(--forest); }
+    .brand-sub { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; letter-spacing: .11em; }
+    .nav { display: flex; align-items: center; gap: clamp(13px, 2vw, 26px); }
+    .nav a { font-size: 12px; font-weight: 650; color: #4a5e56; transition: color .2s; white-space: nowrap; }
+    .nav a:hover { color: var(--leaf); }
+    .lang-btn, .menu-btn {
+      border: 1px solid #d6e0d7; background: #fff; color: var(--forest);
+      border-radius: 999px; padding: 8px 14px; font-size: 12px;
+      font-weight: 750; cursor: pointer;
     }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    nav a:hover { color: var(--green); }
-
-    .language {
-      border: 1px solid #dce7e1;
-      background: var(--light);
-      color: var(--navy);
-      border-radius: 20px;
-      padding: 7px 13px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
+    .menu-btn { display: none; }
     .hero {
-      background: linear-gradient(125deg, #172b3a, #245c53);
-      color: white;
-      padding: 95px 0;
-      overflow: hidden;
+      background: var(--cream); padding: 52px 0 68px;
+      border-bottom: 1px solid var(--line); overflow: hidden;
     }
-
     .hero-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 45px;
-      align-items: center;
+      display: grid; grid-template-columns: .92fr 1.08fr;
+      gap: clamp(36px, 6vw, 78px); align-items: center;
     }
-
     .eyebrow {
-      color: #b7dfc9;
-      font-size: 13px;
-      letter-spacing: 1px;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--leaf); text-transform: uppercase; letter-spacing: .16em;
+      font-size: 10px; font-weight: 800;
     }
-
-    .hero h1 {
-      font-size: clamp(36px, 5vw, 55px);
-      line-height: 1.2;
-      margin: 12px 0;
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 {
+      margin: 20px 0 18px; max-width: 620px;
+      color: var(--forest-deep); font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 5.2vw, 68px); font-weight: 500;
+      letter-spacing: -.045em; line-height: 1.07;
     }
-
-    .hero p {
-      max-width: 650px;
-      color: #e0ebe6;
-      font-size: 17px;
+    body[data-lang="fa"] h1 { font-family: Tahoma, sans-serif; font-size: clamp(32px, 4vw, 49px); line-height: 1.6; letter-spacing: 0; }
+    .hero-copy { max-width: 540px; color: #5b6d65; font-size: 15px; }
+    body[data-lang="fa"] .hero-copy { font-size: 14px; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 27px; }
+    .btn-primary, .btn-secondary {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 19px; border-radius: 999px; font-size: 12px; font-weight: 750;
+      transition: transform .2s, background .2s;
     }
-
-    .hero-graphic {
-      width: 230px;
-      height: 230px;
-      border: 1px solid #92c3a9;
-      border-radius: 50%;
-      margin: auto;
-      display: grid;
-      place-items: center;
-      font-size: 70px;
-      background: radial-gradient(circle, #39866b, #214b49);
-      box-shadow: 0 0 70px #74b99b33;
+    .btn-primary { background: var(--forest); color: white; }
+    .btn-primary:hover { background: #285447; transform: translateY(-2px); }
+    .btn-secondary { border: 1px solid #cbd8ce; color: var(--forest); background: transparent; }
+    .btn-secondary:hover { background: white; transform: translateY(-2px); }
+    .hero-note { margin-top: 30px; color: #829087; font-size: 10px; letter-spacing: .06em; }
+    .hero-visual { position: relative; min-width: 0; }
+    .hero-photo-frame {
+      position: relative; border-radius: 5px 70px 5px 5px;
+      overflow: hidden; background: #dce5dc; box-shadow: var(--shadow);
+      aspect-ratio: 1.28 / 1;
     }
-
-    .button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 11px 22px;
-      border-radius: 6px;
-      background: #d7eddf;
-      color: #174536;
-      font-weight: 700;
+    body[data-lang="fa"] .hero-photo-frame { border-radius: 70px 5px 5px 5px; }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .photo-label {
+      position: absolute; inset-inline-start: 18px; bottom: 18px;
+      max-width: 230px; padding: 12px 15px; border-radius: 12px;
+      color: white; background: rgba(16,43,38,.88); backdrop-filter: blur(8px);
+      font-size: 11px; line-height: 1.5;
     }
-
-    section { padding: 65px 0; }
-
-    .section-title {
-      color: var(--navy);
-      font-size: 27px;
-      margin: 0 0 8px;
+    .photo-label strong { display: block; font-size: 12px; margin-bottom: 2px; }
+    .hero-index {
+      position: absolute; inset-inline-end: -18px; top: 28px;
+      width: 76px; height: 76px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--gold); color: white;
+      font-family: Georgia, serif; font-size: 23px;
+      border: 7px solid var(--cream);
     }
-
-    .section-intro {
-      color: var(--muted);
-      margin-top: 0;
-      margin-bottom: 28px;
+    section { padding: 88px 0; }
+    .section-kicker { color: var(--leaf); font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .section-heading {
+      margin: 10px 0 12px; color: var(--forest-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(31px, 3.6vw, 45px); font-weight: 500;
+      letter-spacing: -.03em; line-height: 1.18;
     }
-
-    .about { background: var(--light); }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+    body[data-lang="fa"] .section-heading { font-family: Tahoma, sans-serif; font-size: clamp(25px, 3vw, 34px); line-height: 1.7; letter-spacing: 0; }
+    .section-intro { max-width: 700px; margin: 0; color: var(--muted); font-size: 14px; }
+    body[data-lang="fa"] .section-intro { font-size: 13px; }
+    .about-section { background: white; }
+    .about-grid { display: grid; grid-template-columns: .68fr 1.32fr; gap: 70px; align-items: center; }
+    .portrait-wrap { position: relative; max-width: 330px; }
+    .portrait-wrap:before {
+      content: ""; position: absolute; width: 72%; height: 72%;
+      inset-inline-start: -15px; bottom: -15px; border: 1px solid #b9cbbd; border-radius: 4px;
     }
-
-    .card {
-      border: 1px solid #e4ece7;
-      border-radius: 12px;
-      padding: 24px;
-      background: white;
+    .portrait-wrap img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; border-radius: 4px; }
+    .about-copy p { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+    .about-facts { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .fact strong { display: block; color: var(--forest); font-family: Georgia, serif; font-size: 17px; font-weight: 600; }
+    .fact span { display: block; color: #829087; font-size: 10px; }
+    .research-section { background: var(--cream); }
+    .section-top { display: flex; justify-content: space-between; gap: 32px; align-items: end; margin-bottom: 36px; }
+    .research-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .research-card {
+      background: white; border: 1px solid var(--line); border-radius: 14px;
+      padding: 26px 24px 28px; min-height: 260px; position: relative;
+      transition: transform .22s, box-shadow .22s;
     }
-
-    .card h3 { color: var(--green); }
-    .card p { color: var(--muted); font-size: 14px; }
-
-    .simple-panel {
-      background: var(--light);
-      border-radius: 12px;
-      padding: 28px;
-      margin-top: 20px;
+    .research-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .research-number { color: #a8b8ac; font-family: Georgia, serif; font-size: 14px; }
+    .research-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      margin: 22px 0 16px; background: #edf3ee; color: var(--forest);
     }
-
-    .contact {
-      background: var(--navy);
-      color: white;
+    .research-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .research-card h3 { margin: 0 0 10px; color: var(--forest); font-size: 16px; line-height: 1.45; }
+    body[data-lang="fa"] .research-card h3 { font-size: 14px; }
+    .research-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .organisms-section { background: white; }
+    .organism-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 36px; }
+    .organism-card { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 240px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: white; }
+    .organism-card img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+    .organism-text { padding: 24px 22px; align-self: center; }
+    .organism-text .latin { color: var(--leaf); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .organism-text h3 { margin: 8px 0; color: var(--forest); font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
+    .organism-text p { margin: 0; color: var(--muted); font-size: 12px; }
+    .culture-note { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; background: #eff4ef; border-radius: 16px; margin-top: 22px; padding: 22px; }
+    .culture-note img { width: 100%; height: 210px; object-fit: cover; border-radius: 10px; }
+    .culture-note h3 { margin: 6px 0 8px; color: var(--forest); font-family: Georgia, serif; font-size: 23px; font-weight: 500; }
+    .culture-note p { color: var(--muted); font-size: 13px; margin: 0; }
+    .projects-section { background: var(--forest); color: white; }
+    .projects-section .section-kicker { color: #b6d3bd; }
+    .projects-section .section-heading { color: white; }
+    .projects-section .section-intro { color: #d2dfd7; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px; }
+    .project-card { background: #21483e; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; overflow: hidden; }
+    .project-card img { width: 100%; height: 245px; object-fit: cover; }
+    .project-body { padding: 24px; }
+    .project-meta { color: #c3d9ca; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .project-body h3 { margin: 9px 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; color: white; }
+    .project-body p { margin: 0; color: #d2dfd7; font-size: 13px; }
+    .completed-tag { display: inline-flex; margin-top: 18px; padding: 6px 10px; border: 1px solid rgba(205,226,210,.35); border-radius: 99px; color: #d6eadb; font-size: 10px; font-weight: 700; }
+    .publications-section { background: white; }
+    .publication-panel {
+      margin-top: 30px; border: 1px solid var(--line); border-radius: 14px;
+      padding: 27px; display: flex; justify-content: space-between; gap: 24px; align-items: center;
+      background: #fcfdf9;
     }
-
-    .contact .section-title { color: white; }
-    .contact .section-intro { color: #d5e0dc; }
-
-    footer {
-      background: #10212d;
-      color: #cbd6d1;
-      text-align: center;
-      padding: 22px;
-      font-size: 12px;
+    .publication-panel h3 { margin: 0 0 7px; color: var(--forest); font-size: 17px; }
+    .publication-panel p { margin: 0; color: var(--muted); font-size: 12px; max-width: 670px; }
+    .news-section { background: var(--cream); }
+    .news-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .news-box { border-inline-start: 2px solid var(--gold); padding: 8px 22px; }
+    .news-box p { color: var(--muted); font-size: 13px; margin: 0; }
+    .contact-section { background: white; }
+    .contact-panel {
+      background: #edf3ee; border-radius: 18px; padding: 42px;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
     }
-
-    @media (max-width: 750px) {
+    .contact-panel .section-heading { margin-top: 7px; }
+    .contact-panel p { margin: 0; color: var(--muted); font-size: 13px; max-width: 620px; }
+    footer { background: var(--forest-deep); color: #d0ddd5; padding: 28px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .footer-name { color: white; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .footer-copy { color: #aabdb2; font-size: 10px; }
+    @media (max-width: 900px) {
+      .nav { gap: 12px; }
+      .nav a { font-size: 11px; }
+      .hero-grid { gap: 34px; }
+      .about-grid { gap: 42px; }
+      .organism-card { grid-template-columns: 1fr; }
+      .organism-card img { height: 190px; min-height: 0; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .header-inner { min-height: 72px; flex-wrap: wrap; padding: 12px 0; }
+      .menu-btn { display: inline-flex; }
+      .header-actions { display: flex; gap: 8px; align-items: center; }
+      .nav {
+        display: none; width: 100%; padding: 12px 0 4px;
+        border-top: 1px solid var(--line); flex-wrap: wrap; gap: 14px 20px;
+      }
+      .nav.open { display: flex; }
+      .hero { padding: 42px 0 52px; }
       .hero-grid { grid-template-columns: 1fr; }
-      .hero { padding: 65px 0; }
-      .hero-graphic { width: 150px; height: 150px; }
-      .cards { grid-template-columns: 1fr; }
-      nav { gap: 12px; }
+      .hero-copy { font-size: 14px; }
+      .hero-visual { margin: 4px 8px 0 0; }
+      .hero-photo-frame { aspect-ratio: 1.25 / 1; border-radius: 4px 42px 4px 4px; }
+      .hero-index { width: 62px; height: 62px; font-size: 19px; }
+      section { padding: 64px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .portrait-wrap { max-width: 230px; }
+      .section-top { display: block; }
+      .research-list { grid-template-columns: 1fr; }
+      .research-card { min-height: 0; }
+      .organism-grid, .projects-grid, .news-inner { grid-template-columns: 1fr; }
+      .organism-card { grid-template-columns: .85fr 1.15fr; }
+      .organism-card img { height: 100%; min-height: 210px; }
+      .culture-note { grid-template-columns: 1fr; }
+      .culture-note img { height: 190px; }
+      .project-card img { height: 210px; }
+      .publication-panel, .contact-panel { display: block; padding: 26px; }
+      .publication-panel .btn-secondary, .contact-panel .btn-primary { margin-top: 20px; }
+      .footer-inner { display: block; }
+      .footer-copy { margin-top: 8px; }
+    }
+    @media (max-width: 430px) {
+      .brand-name { font-size: 13px; }
+      .brand-sub { font-size: 8px; }
+      .organism-card { grid-template-columns: 1fr; }
+      .organism-card img { height: 190px; }
+      .hero h1 { font-size: 42px; }
+      body[data-lang="fa"] .hero h1 { font-size: 31px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
-
 <body data-lang="en">
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="fa">رفتن به محتوای اصلی</span></a>
 
-<header>
-  <div class="container topbar">
-    <div class="brand">
-      MEHDI GHABOOLI
-      <small>Agricultural Biotechnology & Plant-Microbe Interactions</small>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Mehdi Ghabooli homepage">
+        <span class="brand-mark">MG</span>
+        <span>
+          <span class="brand-name">MEHDI GHABOOLI</span>
+          <span class="brand-sub">AGRICULTURAL BIOTECHNOLOGY</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-btn" id="languageToggle" type="button" aria-label="Switch language">فارسی</button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false">
+          <span class="en">Menu</span><span class="fa">فهرست</span>
+        </button>
+      </div>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="#about"><span class="en">About</span><span class="fa">درباره من</span></a>
+        <a href="#research"><span class="en">Research</span><span class="fa">پژوهش‌ها</span></a>
+        <a href="#organisms"><span class="en">Fungal Systems</span><span class="fa">قارچ‌های مورد مطالعه</span></a>
+        <a href="#projects"><span class="en">Completed Projects</span><span class="fa">پروژه‌های تکمیل‌شده</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="fa">مقالات</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="fa">تماس</span></a>
+      </nav>
     </div>
+  </header>
 
-    <nav>
-      <a href="#home"><span class="en">Home</span><span class="fa">خانه</span></a>
-      <a href="#about"><span class="en">About</span><span class="fa">درباره من</span></a>
-      <a href="#research"><span class="en">Research</span><span class="fa">پژوهش‌ها</span></a>
-      <a href="#publications"><span class="en">Publications</span><span class="fa">مقالات</span></a>
-      <a href="#projects"><span class="en">Projects</span><span class="fa">پروژه‌ها</span></a>
-      <a href="#contact"><span class="en">Contact</span><span class="fa">تماس</span></a>
-      <button class="language" onclick="setLanguage()">
-        <span class="en">فارسی</span>
-        <span class="fa">English</span>
-      </button>
-    </nav>
-  </div>
-</header>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="en">Researcher · Plant–Microbe Interactions</span>
+            <span class="fa">پژوهشگر · تعاملات گیاه و میکروارگانیسم</span>
+          </div>
+          <h1>
+            <span class="en">Exploring the Science of Plant–Microbe Partnerships</span>
+            <span class="fa">کاوش در دنیای تعاملات گیاه و میکروارگانیسم</span>
+          </h1>
+          <p class="hero-copy">
+            <span class="en">My research explores how beneficial fungal endophytes interact with plants, influence molecular and physiological processes, and contribute to plant responses to environmental challenges.</span>
+            <span class="fa">پژوهش‌های من بر چگونگی تعامل قارچ‌های اندوفیت مفید با گیاهان، تأثیر آن‌ها بر فرایندهای مولکولی و فیزیولوژیک و نقش این تعاملات در پاسخ گیاه به تنش‌های محیطی متمرکز است.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#research"><span class="en">Explore research</span><span class="fa">محورهای پژوهشی</span></a>
+            <a class="btn-secondary" href="#about"><span class="en">About the researcher</span><span class="fa">درباره پژوهشگر</span></a>
+          </div>
+          <p class="hero-note">
+            <span class="en">AGRICULTURAL BIOTECHNOLOGY · FUNGAL ENDOPHYTES · PLANT BIOLOGY</span>
+            <span class="fa">بیوتکنولوژی کشاورزی · قارچ‌های اندوفیت · زیست‌شناسی گیاه</span>
+          </p>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/images/Lab-2.jpg" alt="Plant tissue culture containers in a research laboratory" fetchpriority="high">
+            <div class="photo-label">
+              <strong><span class="en">Research in practice</span><span class="fa">پژوهش در عمل</span></strong>
+              <span class="en">Laboratory-based plant research</span>
+              <span class="fa">فعالیت‌های آزمایشگاهی در پژوهش گیاه</span>
+            </div>
+          </div>
+          <div class="hero-index" aria-hidden="true">01</div>
+        </div>
+      </div>
+    </section>
 
-<main>
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">
-          <span class="en">ACADEMIC RESEARCH & SCIENTIFIC DISCOVERY</span>
-          <span class="fa">پژوهش دانشگاهی و کشف علمی</span>
+    <section class="about-section" id="about">
+      <div class="wrap about-grid">
+        <div class="portrait-wrap">
+          <img src="assets/images/Mehdi%20Ghabooli.jpg" alt="Portrait of Mehdi Ghabooli" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker"><span class="en">About me</span><span class="fa">درباره من</span></div>
+          <h2 class="section-heading"><span class="en">A research career focused on beneficial plant–fungus interactions</span><span class="fa">مسیر پژوهشی با تمرکز بر تعاملات مفید گیاه و قارچ</span></h2>
+          <p>
+            <span class="en">I am a PhD-trained researcher in Agricultural Biotechnology with more than two decades of experience in plant–microbe interactions. My work has particularly focused on fungal endophytes and their roles in plant growth, nutrition and tolerance to abiotic stresses.</span>
+            <span class="fa">من پژوهشگر بیوتکنولوژی کشاورزی و دارای مدرک دکتری هستم و بیش از دو دهه در زمینه تعاملات گیاه و میکروارگانیسم فعالیت کرده‌ام. تمرکز اصلی فعالیت‌های من بر قارچ‌های اندوفیت و نقش آن‌ها در رشد، تغذیه و تحمل تنش‌های غیرزیستی در گیاهان بوده است.</span>
+          </p>
+          <p>
+            <span class="en">My research combines physiological, biochemical and molecular approaches, with particular interest in <i>Serendipita indica</i> and <i>Colletotrichum tofieldiae</i>.</span>
+            <span class="fa">در پژوهش‌هایم از رویکردهای فیزیولوژیک، بیوشیمیایی و مولکولی استفاده می‌کنم و به‌طور ویژه بر دو قارچ <i>Serendipita indica</i> و <i>Colletotrichum tofieldiae</i> تمرکز دارم.</span>
+          </p>
+          <div class="about-facts">
+            <div class="fact"><strong>20+ years</strong><span><span class="en">Research experience</span><span class="fa">سابقه پژوهشی</span></span></div>
+            <div class="fact"><strong>50+ papers</strong><span><span class="en">Scientific publications</span><span class="fa">مقالات علمی</span></span></div>
+            <div class="fact"><strong>2 fungal models</strong><span><span class="en">Key research systems</span><span class="fa">سامانه‌های اصلی پژوهش</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-section" id="research">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="section-kicker"><span class="en">Current research directions</span><span class="fa">محورهای پژوهشی فعلی</span></div>
+            <h2 class="section-heading"><span class="en">Questions driving my research</span><span class="fa">پرسش‌های محوری پژوهش‌های من</span></h2>
+          </div>
+          <p class="section-intro">
+            <span class="en">Three interconnected directions investigate the molecular dialogue, nutrient-related functions and spatial effects of fungal endophytes in plant systems.</span>
+            <span class="fa">سه محور به‌هم‌پیوسته، گفت‌وگوی مولکولی، کارکردهای مرتبط با تغذیه و اثرات مکانی قارچ‌های اندوفیت در سامانه‌های گیاهی را بررسی می‌کنند.</span>
+          </p>
+        </div>
+        <div class="research-list">
+          <article class="research-card">
+            <div class="research-number">01 / MOLECULAR INTERACTIONS</div>
+            <div class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3v5l-4.5 8a3 3 0 0 0 2.6 4.5h11.8a3 3 0 0 0 2.6-4.5L16 8V3"/><path d="M8 3h8M7 14h10M9 10h6"/><path d="M10 17h.01M14 16h.01"/></svg>
+            </div>
+            <h3><span class="en">Gene expression and microRNA regulation in <i>Arabidopsis thaliana</i></span><span class="fa">بررسی بیان ژن‌ها و تنظیم microRNAها در <i>Arabidopsis thaliana</i></span></h3>
+            <p><span class="en">Molecular investigation of plant responses to fungal endophytes, focusing on changes in gene expression and microRNA-mediated regulation.</span><span class="fa">بررسی مولکولی پاسخ گیاه به قارچ‌های اندوفیت با تمرکز بر تغییرات بیان ژن و تنظیم وابسته به microRNA.</span></p>
+          </article>
+          <article class="research-card">
+            <div class="research-number">02 / PHOSPHORUS ACQUISITION</div>
+            <div class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2v5M7 4l5 3 5-3M5 10l7-3 7 3-7 3-7-3Z"/><path d="M5 10v7l7 4 7-4v-7M12 13v8"/></svg>
+            </div>
+            <h3><span class="en">Identification and expression of phytase genes in fungal endophytes</span><span class="fa">شناسایی و بررسی بیان ژن‌های فیتاز در قارچ‌های اندوفیت</span></h3>
+            <p><span class="en">Exploring phytase genes in <i>S. indica</i> and <i>C. tofieldiae</i>, including their expression and potential contribution to phosphorus mobilization.</span><span class="fa">مطالعه ژن‌های فیتاز در <i>S. indica</i> و <i>C. tofieldiae</i>، الگوی بیان آن‌ها و نقش احتمالی در آزادسازی و دسترسی به فسفر.</span></p>
+          </article>
+          <article class="research-card">
+            <div class="research-number">03 / LOCAL & SYSTEMIC RESPONSES</div>
+            <div class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21V10M12 14c-5 0-8-3-8-7 5 0 8 2 8 7ZM12 11c0-5 3-8 8-8 0 5-3 8-8 8Z"/><path d="M12 21c-2-2-4-3-7-3M12 21c2-2 4-3 7-3"/></svg>
+            </div>
+            <h3><span class="en">Local and systemic effects in split-root systems</span><span class="fa">بررسی اثرات موضعی و سیستمیک در سامانه ریشه دوتکه</span></h3>
+            <p><span class="en">Examining how fungal colonization in one root compartment influences local and distant root responses, as well as shoot physiology.</span><span class="fa">بررسی اینکه کلونیزاسیون قارچی در یک بخش ریشه چگونه پاسخ‌های موضعی و دوربرد ریشه و نیز فیزیولوژی اندام هوایی را تحت تأثیر قرار می‌دهد.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="organisms-section" id="organisms">
+      <div class="wrap">
+        <div class="section-kicker"><span class="en">Research organisms</span><span class="fa">میکروارگانیسم‌های مورد مطالعه</span></div>
+        <h2 class="section-heading"><span class="en">Fungal endophytes at the centre of my work</span><span class="fa">قارچ‌های اندوفیت در کانون پژوهش‌های من</span></h2>
+        <p class="section-intro"><span class="en">My research has focused on two fungal systems with important roles in plant–microbe interaction studies.</span><span class="fa">بخش مهمی از پژوهش‌های من بر دو سامانه قارچی متمرکز بوده است که در مطالعات تعامل گیاه و میکروارگانیسم اهمیت دارند.</span></p>
+
+        <div class="organism-grid">
+          <article class="organism-card">
+            <img src="assets/images/S.%20indica%20spores.jpg" alt="Research image associated with Serendipita indica" loading="lazy">
+            <div class="organism-text">
+              <div class="latin">FUNGAL ENDOPHYTE 01</div>
+              <h3><i>Serendipita indica</i></h3>
+              <p><span class="en">A model beneficial root endophyte studied for its effects on plant growth, nutrient acquisition and responses to environmental stress.</span><span class="fa">قارچ اندوفیت ریشه‌ای مدل که اثرات آن بر رشد گیاه، جذب عناصر غذایی و پاسخ به تنش‌های محیطی مورد مطالعه قرار می‌گیرد.</span></p>
+            </div>
+          </article>
+          <article class="organism-card">
+            <img src="assets/images/C.%20tofieldiae%20spores.jpg" alt="Research image associated with Colletotrichum tofieldiae" loading="lazy">
+            <div class="organism-text">
+              <div class="latin">FUNGAL ENDOPHYTE 02</div>
+              <h3><i>Colletotrichum tofieldiae</i></h3>
+              <p><span class="en">A plant-associated fungus investigated for its interactions with host plants, nutrient-related functions and molecular responses.</span><span class="fa">قارچ همراه گیاه که تعامل آن با میزبان، کارکردهای مرتبط با تغذیه و پاسخ‌های مولکولی گیاه بررسی می‌شود.</span></p>
+            </div>
+          </article>
         </div>
 
-        <h1>
-          <span class="en">Understanding Plant-Microbe Interactions</span>
-          <span class="fa">شناخت تعاملات گیاه و میکروارگانیسم</span>
-        </h1>
-
-        <p>
-          <span class="en">
-            Exploring the role of beneficial fungi, plant nutrition,
-            and molecular mechanisms of plant responses to environmental stress.
-          </span>
-          <span class="fa">
-            بررسی نقش قارچ‌های مفید، تغذیه گیاه و سازوکارهای مولکولی
-            پاسخ گیاهان به تنش‌های محیطی.
-          </span>
-        </p>
-
-        <a class="button" href="#research">
-          <span class="en">Explore Research</span>
-          <span class="fa">مشاهده زمینه‌های پژوهشی</span>
-        </a>
+        <div class="culture-note">
+          <div>
+            <div class="section-kicker"><span class="en">Laboratory documentation</span><span class="fa">مستندات آزمایشگاهی</span></div>
+            <h3><span class="en">Working with fungal cultures</span><span class="fa">کار با کشت‌های قارچی</span></h3>
+            <p><span class="en">Original laboratory photographs are used throughout this website to document research activity. Images are presented in context, with captions that will be refined as individual experiments are described.</span><span class="fa">در این وب‌سایت از تصاویر واقعی آزمایشگاهی برای مستندسازی فعالیت‌های پژوهشی استفاده می‌شود. تصاویر در جایگاه علمی مرتبط قرار می‌گیرند و توضیحات آن‌ها هم‌زمان با معرفی جزئیات هر آزمایش تکمیل خواهد شد.</span></p>
+          </div>
+          <img src="assets/images/Solid%20culture.jpg" alt="Solid culture plates labelled for S. indica and C. tofieldiae" loading="lazy">
+        </div>
       </div>
+    </section>
 
-      <div class="hero-graphic" aria-hidden="true">🌱</div>
-    </div>
-  </section>
+    <section class="projects-section" id="projects">
+      <div class="wrap">
+        <div class="section-kicker"><span class="en">Completed international projects</span><span class="fa">پروژه‌های بین‌المللی تکمیل‌شده</span></div>
+        <h2 class="section-heading"><span class="en">Funded research experience in Germany</span><span class="fa">تجربه پژوهش با حمایت مالی در آلمان</span></h2>
+        <p class="section-intro"><span class="en">Selected completed research projects and funded research experience at German universities. These are presented as completed work, separately from my current research directions.</span><span class="fa">نمونه‌هایی از پروژه‌های پژوهشی تکمیل‌شده و تجربه پژوهشی دارای حمایت مالی در دانشگاه‌های آلمان. این فعالیت‌ها به‌صورت سوابق گذشته و جدا از محورهای پژوهشی فعلی معرفی می‌شوند.</span></p>
 
-  <section class="about" id="about">
-    <div class="container">
-      <h2 class="section-title">
-        <span class="en">About Me</span>
-        <span class="fa">درباره من</span>
-      </h2>
-
-      <p class="section-intro">
-        <span class="en">Academic background and research interests</span>
-        <span class="fa">سوابق علمی و علایق پژوهشی</span>
-      </p>
-
-      <p>
-        <span class="en">
-          I am a researcher in Agricultural Biotechnology with a PhD
-          and a long-standing interest in plant-microbe interactions.
-          My research focuses particularly on fungal endophytes,
-          plant physiology, and the molecular and biochemical mechanisms
-          underlying plant growth and stress responses.
-        </span>
-        <span class="fa">
-          من پژوهشگر بیوتکنولوژی کشاورزی و دارای مدرک دکتری هستم
-          و سال‌ها در زمینه تعاملات گیاه و میکروارگانیسم فعالیت کرده‌ام.
-          تمرکز پژوهشی من به‌ویژه بر قارچ‌های اندوفیت، فیزیولوژی گیاه
-          و سازوکارهای مولکولی و بیوشیمیایی رشد و پاسخ گیاه به تنش‌هاست.
-        </span>
-      </p>
-    </div>
-  </section>
-
-  <section id="research">
-    <div class="container">
-      <h2 class="section-title">
-        <span class="en">Research Interests</span>
-        <span class="fa">محورهای پژوهشی</span>
-      </h2>
-
-      <p class="section-intro">
-        <span class="en">Main areas of scientific research</span>
-        <span class="fa">زمینه‌های اصلی فعالیت علمی</span>
-      </p>
-
-      <div class="cards">
-        <article class="card">
-          <h3>Fungal Endophytes</h3>
-          <p>
-            <span class="en">
-              Plant associations with Serendipita indica and
-              Colletotrichum tofieldiae.
-            </span>
-            <span class="fa">
-              بررسی ارتباط گیاهان با قارچ‌های Serendipita indica
-              و Colletotrichum tofieldiae.
-            </span>
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Plant Nutrition</h3>
-          <p>
-            <span class="en">
-              Microbial contributions to plant nutrient acquisition
-              and nutritional homeostasis.
-            </span>
-            <span class="fa">
-              نقش میکروارگانیسم‌ها در جذب عناصر غذایی و
-              تعادل تغذیه‌ای گیاه.
-            </span>
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Environmental Stress</h3>
-          <p>
-            <span class="en">
-              Physiological, biochemical, and molecular responses
-              of plants to environmental stresses.
-            </span>
-            <span class="fa">
-              بررسی پاسخ‌های فیزیولوژیک، بیوشیمیایی و مولکولی
-              گیاهان به تنش‌های محیطی.
-            </span>
-          </p>
-        </article>
+        <div class="projects-grid">
+          <article class="project-card">
+            <img src="assets/images/Project-1Cologne-2.jpg" alt="Research documentation from the completed Cologne project" loading="lazy">
+            <div class="project-body">
+              <div class="project-meta">GERMANY · UNIVERSITY OF COLOGNE</div>
+              <h3><span class="en">University of Cologne</span><span class="fa">دانشگاه کلن</span></h3>
+              <p><span class="en">Completed funded research experience and scientific collaboration at the University of Cologne, Germany.</span><span class="fa">تجربه پژوهشی با حمایت مالی و همکاری علمی تکمیل‌شده در دانشگاه کلن آلمان.</span></p>
+              <span class="completed-tag"><span class="en">Completed project</span><span class="fa">پروژه تکمیل‌شده</span></span>
+            </div>
+          </article>
+          <article class="project-card">
+            <img src="assets/images/Project-2Erfurt-4.JPG" alt="Research documentation from the completed Erfurt project" loading="lazy">
+            <div class="project-body">
+              <div class="project-meta">GERMANY · ERFURT</div>
+              <h3><span class="en">University of Applied Sciences Erfurt</span><span class="fa">دانشگاه علوم کاربردی ارفورت</span></h3>
+              <p><span class="en">Completed funded research project conducted in Erfurt, including work on plant–fungal interactions and phosphorus availability.</span><span class="fa">پروژه پژوهشی دارای حمایت مالی و تکمیل‌شده در ارفورت، شامل مطالعه تعامل گیاه و قارچ و دسترسی به فسفر.</span></p>
+              <span class="completed-tag"><span class="en">Completed project</span><span class="fa">پروژه تکمیل‌شده</span></span>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="about" id="publications">
-    <div class="container">
-      <h2 class="section-title">
-        <span class="en">Scientific Publications</span>
-        <span class="fa">مقالات علمی</span>
-      </h2>
-      <p>
-        <span class="en">
-          A selected collection of peer-reviewed publications,
-          research articles, and scientific contributions will be presented here.
-        </span>
-        <span class="fa">
-          مجموعه‌ای از مقالات داوری‌شده، دستاوردهای پژوهشی و
-          مشارکت‌های علمی در این قسمت معرفی خواهد شد.
-        </span>
-      </p>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">
-        <span class="en">Research Projects & Grants</span>
-        <span class="fa">پروژه‌های پژوهشی و حمایت‌های مالی</span>
-      </h2>
-      <div class="simple-panel">
-        <p>
-          <span class="en">
-            Information about ongoing and completed research projects,
-            international collaborations, and research funding will be added here.
-          </span>
-          <span class="fa">
-            اطلاعات مربوط به پروژه‌های در حال اجرا و تکمیل‌شده،
-            همکاری‌های بین‌المللی و حمایت‌های مالی پژوهشی در این قسمت قرار خواهد گرفت.
-          </span>
-        </p>
+    <section class="publications-section" id="publications">
+      <div class="wrap">
+        <div class="section-kicker"><span class="en">Scientific output</span><span class="fa">دستاوردهای علمی</span></div>
+        <h2 class="section-heading"><span class="en">Publications</span><span class="fa">مقالات علمی</span></h2>
+        <p class="section-intro"><span class="en">Peer-reviewed articles and research contributions in agricultural biotechnology and plant–microbe interactions.</span><span class="fa">مقالات داوری‌شده و دستاوردهای پژوهشی در زمینه بیوتکنولوژی کشاورزی و تعاملات گیاه و میکروارگانیسم.</span></p>
+        <div class="publication-panel">
+          <div>
+            <h3><span class="en">A curated publication list is being prepared</span><span class="fa">فهرست منتخب مقالات در حال آماده‌سازی است</span></h3>
+            <p><span class="en">This section will provide article titles, journal details, publication years and DOI links. Only verified bibliographic information will be added.</span><span class="fa">در این بخش عنوان مقالات، مشخصات مجله، سال انتشار و پیوند DOI قرار خواهد گرفت. فقط اطلاعات کتاب‌شناختی تأییدشده اضافه می‌شود.</span></p>
+          </div>
+          <span class="btn-secondary"><span class="en">Publication list coming soon</span><span class="fa">به‌زودی</span></span>
+        </div>
       </div>
+    </section>
+
+    <section class="news-section" id="news">
+      <div class="wrap news-inner">
+        <div>
+          <div class="section-kicker"><span class="en">Updates & opportunities</span><span class="fa">تازه‌ها و فرصت‌ها</span></div>
+          <h2 class="section-heading"><span class="en">Research news and academic collaboration</span><span class="fa">اخبار پژوهشی و همکاری‌های علمی</span></h2>
+        </div>
+        <div class="news-box">
+          <p><span class="en">This space will feature new publications, research milestones, conference participation, funded opportunities and calls for student or research collaboration.</span><span class="fa">در این قسمت اخبار انتشار مقالات، دستاوردهای پژوهشی، حضور در همایش‌ها، فرصت‌های دارای حمایت مالی و فراخوان‌های همکاری دانشجویی یا پژوهشی منتشر خواهد شد.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="section-kicker"><span class="en">Connect</span><span class="fa">ارتباط علمی</span></div>
+            <h2 class="section-heading"><span class="en">Research collaboration starts with a conversation</span><span class="fa">همکاری پژوهشی با یک گفت‌وگو آغاز می‌شود</span></h2>
+            <p><span class="en">For academic exchange, research collaboration and student-related enquiries, please use the contact details that will be added here.</span><span class="fa">برای تبادل علمی، همکاری پژوهشی و پرسش‌های مرتبط با دانشجویان، اطلاعات تماس در این قسمت قرار خواهد گرفت.</span></p>
+          </div>
+          <a class="btn-primary" href="#home"><span class="en">Back to top ↑</span><span class="fa">بازگشت به بالا ↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-name">MEHDI GHABOOLI</div>
+      <div class="footer-copy">© <span id="year">2026</span> Mehdi Ghabooli · <span class="en">Academic website</span><span class="fa">وب‌سایت علمی و پژوهشی</span></div>
     </div>
-  </section>
+  </footer>
 
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2 class="section-title">
-        <span class="en">Contact & Collaboration</span>
-        <span class="fa">ارتباط و همکاری علمی</span>
-      </h2>
-      <p class="section-intro">
-        <span class="en">
-          Interested in research collaboration, academic exchange,
-          or student opportunities? Please get in touch.
-        </span>
-        <span class="fa">
-          برای همکاری‌های پژوهشی، تبادل علمی و فرصت‌های دانشجویی
-          می‌توانید از طریق اطلاعات تماس این وب‌سایت ارتباط برقرار کنید.
-        </span>
-      </p>
-    </div>
-  </section>
-</main>
+  <script>
+    (function () {
+      const body = document.body;
+      const languageToggle = document.getElementById("languageToggle");
+      const menuToggle = document.getElementById("menuToggle");
+      const siteNav = document.getElementById("siteNav");
 
-<footer>
-  © 2026 Mehdi Ghabooli | Academic Research Website
-</footer>
+      function applyLanguage(language) {
+        const lang = language === "fa" ? "fa" : "en";
+        body.dataset.lang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+        languageToggle.textContent = lang === "fa" ? "English" : "فارسی";
+        try { localStorage.setItem("academic-site-language", lang); } catch (error) {}
+      }
 
-<script>
-  function setLanguage() {
-    const current = document.body.dataset.lang;
-    const next = current === "en" ? "fa" : "en";
+      languageToggle.addEventListener("click", function () {
+        applyLanguage(body.dataset.lang === "en" ? "fa" : "en");
+      });
 
-    document.body.dataset.lang = next;
-    document.documentElement.lang = next;
-    document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
-  }
-</script>
+      menuToggle.addEventListener("click", function () {
+        const isOpen = siteNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
 
+      siteNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          siteNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      let savedLanguage = "en";
+      try { savedLanguage = localStorage.getItem("academic-site-language") || "en"; } catch (error) {}
+      applyLanguage(savedLanguage);
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
