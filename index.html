@@ -212,9 +212,17 @@
     .publication-panel h3 { margin: 0 0 7px; color: var(--forest); font-size: 17px; }
     .publication-panel p { margin: 0; color: var(--muted); font-size: 12px; max-width: 670px; }
     .news-section { background: var(--cream); }
-    .news-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-    .news-box { border-inline-start: 2px solid var(--gold); padding: 8px 22px; }
-    .news-box p { color: var(--muted); font-size: 13px; margin: 0; }
+    .announcement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+    .announcement-card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; }
+    .announcement-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--leaf); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .announcement-date { color: #78877f; font-size: 11px; font-weight: 650; letter-spacing: 0; white-space: nowrap; }
+    .announcement-card h3 { margin: 16px 0 8px; color: var(--forest); font-size: 18px; line-height: 1.45; }
+    .announcement-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .announcement-location { margin-top: 15px; color: #74857b; font-size: 11px; }
+    .announcement-link { display: inline-flex; margin-top: 15px; color: var(--leaf); font-size: 11px; font-weight: 800; }
+    .announcement-empty { grid-column: 1 / -1; padding: 28px; border: 1px dashed #cbd8ce; border-radius: 14px; color: var(--muted); background: rgba(255,255,255,.55); font-size: 13px; }
+    body[data-lang="fa"] .announcement-card h3 { font-size: 16px; }
+    body[data-lang="fa"] .announcement-card p { font-size: 12px; }
     .contact-section { background: white; }
     .contact-panel {
       background: #edf3ee; border-radius: 18px; padding: 42px;
@@ -304,6 +312,7 @@
         <a href="#research"><span class="en">Research</span><span class="fa">پژوهش‌ها</span></a>
         <a href="#organisms"><span class="en">Fungal Systems</span><span class="fa">قارچ‌های مورد مطالعه</span></a>
         <a href="#projects"><span class="en">Completed Projects</span><span class="fa">پروژه‌های تکمیل‌شده</span></a>
+        <a href="#announcements"><span class="en">Announcements</span><span class="fa">اطلاعیه‌ها</span></a>
         <a href="#publications"><span class="en">Publications</span><span class="fa">مقالات</span></a>
         <a href="#contact"><span class="en">Contact</span><span class="fa">تماس</span></a>
       </nav>
@@ -495,14 +504,13 @@
       </div>
     </section>
 
-    <section class="news-section" id="news">
-      <div class="wrap news-inner">
-        <div>
-          <div class="section-kicker"><span class="en">Updates & opportunities</span><span class="fa">تازه‌ها و فرصت‌ها</span></div>
-          <h2 class="section-heading"><span class="en">Research news and academic collaboration</span><span class="fa">اخبار پژوهشی و همکاری‌های علمی</span></h2>
-        </div>
-        <div class="news-box">
-          <p><span class="en">This space will feature new publications, research milestones, conference participation, funded opportunities and calls for student or research collaboration.</span><span class="fa">در این قسمت اخبار انتشار مقالات، دستاوردهای پژوهشی، حضور در همایش‌ها، فرصت‌های دارای حمایت مالی و فراخوان‌های همکاری دانشجویی یا پژوهشی منتشر خواهد شد.</span></p>
+    <section class="news-section" id="announcements">
+      <div class="wrap">
+        <div class="section-kicker"><span class="en">Academic calendar & notices</span><span class="fa">تقویم علمی و اطلاعیه‌ها</span></div>
+        <h2 class="section-heading"><span class="en">Announcements & academic events</span><span class="fa">اطلاعیه‌ها و رویدادهای علمی</span></h2>
+        <p class="section-intro"><span class="en">Announcements about conferences, seminars, thesis and dissertation defenses, academic meetings and other important research events will appear here.</span><span class="fa">اطلاعیه‌های مربوط به همایش‌ها، سمینارها، جلسات دفاع پایان‌نامه و رساله، نشست‌های علمی و دیگر رویدادهای مهم پژوهشی در این بخش منتشر می‌شوند.</span></p>
+        <div id="announcementsList" class="announcement-grid" aria-live="polite">
+          <div class="announcement-empty"><span class="en">No announcements have been published yet. Please check back for upcoming academic events.</span><span class="fa">در حال حاضر اطلاعیه‌ای منتشر نشده است. برای مشاهده رویدادهای علمی آینده دوباره به این بخش مراجعه کنید.</span></div>
         </div>
       </div>
     </section>
@@ -564,6 +572,87 @@
       try { savedLanguage = localStorage.getItem("academic-site-language") || "en"; } catch (error) {}
       applyLanguage(savedLanguage);
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      function addDualText(parent, english, persian, tagName) {
+        const tag = tagName || "span";
+        const en = document.createElement(tag);
+        en.className = "en";
+        en.textContent = english || "";
+        const fa = document.createElement(tag);
+        fa.className = "fa";
+        fa.textContent = persian || "";
+        parent.appendChild(en);
+        parent.appendChild(fa);
+      }
+
+      function renderAnnouncements(items) {
+        const list = document.getElementById("announcementsList");
+        if (!list) return;
+        list.replaceChildren();
+        if (!Array.isArray(items) || items.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "announcement-empty";
+          addDualText(empty,
+            "No announcements have been published yet. Please check back for upcoming academic events.",
+            "در حال حاضر اطلاعیه‌ای منتشر نشده است. برای مشاهده رویدادهای علمی آینده دوباره به این بخش مراجعه کنید.");
+          list.appendChild(empty);
+          return;
+        }
+        items.slice().sort((a, b) => String(a.date || "").localeCompare(String(b.date || ""))).forEach(item => {
+          const card = document.createElement("article");
+          card.className = "announcement-card";
+          const meta = document.createElement("div");
+          meta.className = "announcement-meta";
+          const category = document.createElement("span");
+          addDualText(category, item.type_en || "Announcement", item.type_fa || "اطلاعیه");
+          meta.appendChild(category);
+          const date = document.createElement("time");
+          date.className = "announcement-date";
+          date.dateTime = item.date || "";
+          addDualText(date, item.date_en || item.date || "", item.date_fa || item.date || "");
+          meta.appendChild(date);
+          const title = document.createElement("h3");
+          addDualText(title, item.title_en, item.title_fa);
+          const description = document.createElement("p");
+          addDualText(description, item.description_en, item.description_fa);
+          card.append(meta, title, description);
+          if (item.location_en || item.location_fa) {
+            const location = document.createElement("div");
+            location.className = "announcement-location";
+            addDualText(location, item.location_en, item.location_fa);
+            card.appendChild(location);
+          }
+          if (item.link) {
+            const link = document.createElement("a");
+            link.className = "announcement-link";
+            link.href = item.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            addDualText(link, item.link_label_en || "More information", item.link_label_fa || "اطلاعات بیشتر");
+            card.appendChild(link);
+          }
+          list.appendChild(card);
+        });
+      }
+
+      fetch("announcements.json", { cache: "no-store" })
+        .then(response => {
+          if (!response.ok) throw new Error("Announcements file could not be loaded.");
+          return response.json();
+        })
+        .then(renderAnnouncements)
+        .catch(() => {
+          const list = document.getElementById("announcementsList");
+          if (list) {
+            list.replaceChildren();
+            const error = document.createElement("div");
+            error.className = "announcement-empty";
+            addDualText(error,
+              "Announcements are temporarily unavailable. Please check back later.",
+              "دریافت اطلاعیه‌ها موقتاً امکان‌پذیر نیست. لطفاً بعداً دوباره مراجعه کنید.");
+            list.appendChild(error);
+          }
+        });
     })();
   </script>
 </body>
