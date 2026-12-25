@@ -348,7 +348,7 @@
         <a href="#organisms"><span class="en">Fungal Systems</span><span class="fa">قارچ‌های مورد مطالعه</span></a>
         <a href="#projects"><span class="en">Completed Projects</span><span class="fa">پروژه‌های تکمیل‌شده</span></a>
         <a href="#announcements"><span class="en">Announcements</span><span class="fa">اطلاعیه‌ها</span></a>
-        <a href="#publications"><span class="en">Publications</span><span class="fa">مقالات</span></a>
+        <a href="publications.html"><span class="en">Publications</span><span class="fa">مقالات</span></a>
         <a href="#contact"><span class="en">Contact</span><span class="fa">تماس</span></a>
       </nav>
     </div>
@@ -564,20 +564,15 @@
     <section class="publications-section" id="publications">
       <div class="wrap">
         <div class="section-kicker"><span class="en">Scientific output</span><span class="fa">دستاوردهای علمی</span></div>
-        <h2 class="section-heading"><span class="en">Selected Publications</span><span class="fa">مقالات منتخب</span></h2>
-        <p class="section-intro"><span class="en">A selection of publications highlighted in my academic CV. For a broader and more up-to-date publication record, please visit my ORCID, Google Scholar, Scopus or ResearchGate profiles.</span><span class="fa">گزیده‌ای از مقالات برجسته درج‌شده در رزومه علمی من. برای مشاهده فهرست گسترده‌تر و به‌روزتر آثار، به پروفایل‌های ORCID، گوگل اسکالر، اسکوپوس یا ResearchGate مراجعه کنید.</span></p>
-        <div class="publication-tools">
-          <label class="sr-only" for="publicationSearch"><span class="en">Search publications</span><span class="fa">جست‌وجو در مقالات</span></label>
-          <input id="publicationSearch" type="search" placeholder="Search by title, author or journal" autocomplete="off">
-          <select id="publicationYear" aria-label="Filter by year"><option value="all">All years / همه سال‌ها</option></select>
-          <span id="publicationCount" class="publication-count" aria-live="polite"></span>
-        </div>
-        <div class="selected-pubs" id="publicationsList" aria-live="polite">
-          <div class="announcement-empty"><span class="en">Loading publication records…</span><span class="fa">در حال بارگذاری مقالات…</span></div>
-        </div>
+        <h2 class="section-heading"><span class="en">Selected Publications & Academic Profiles</span><span class="fa">مقالات و پروفایل‌های علمی</span></h2>
+        <p class="section-intro">
+          <span class="en">For a complete publication record, browse the dedicated publications page. You can also access the latest indexed records through my academic profiles.</span>
+          <span class="fa">برای مشاهده فهرست کامل مقالات، به صفحه اختصاصی انتشارات مراجعه کنید. همچنین می‌توانید به تازه‌ترین اطلاعات نمایه‌شده در پروفایل‌های علمی من دسترسی داشته باشید.</span>
+        </p>
         <div class="publication-links">
-          <a class="btn-primary" href="https://orcid.org/0000-0002-6173-7327" target="_blank" rel="noopener noreferrer"><span class="en">View ORCID record</span><span class="fa">مشاهده آثار در ORCID</span></a>
-          <a class="btn-secondary" href="https://scholar.google.com/citations?user=hzqIIdUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span class="en">Google Scholar</span><span class="fa">گوگل اسکالر</span></a>
+          <a class="btn-primary" href="publications.html"><span class="en">Browse complete publication list</span><span class="fa">مشاهده فهرست کامل مقالات</span></a>
+          <a class="btn-secondary" href="https://scholar.google.com/citations?user=hzqIIdUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="btn-secondary" href="https://orcid.org/0000-0002-6173-7327" target="_blank" rel="noopener noreferrer">ORCID</a>
           <a class="btn-secondary" href="https://www.scopus.com/authid/detail.uri?authorId=55898222300" target="_blank" rel="noopener noreferrer">Scopus</a>
           <a class="btn-secondary" href="https://www.researchgate.net/profile/Mehdi-Ghabooli" target="_blank" rel="noopener noreferrer">ResearchGate</a>
         </div>
@@ -716,48 +711,6 @@
         });
       }
 
-      const publicationFiles = ["publications-1.json","publications-2.json","publications-3.json","publications-4.json"];
-      const publicationList = document.getElementById("publicationsList");
-      const publicationSearch = document.getElementById("publicationSearch");
-      const publicationYear = document.getElementById("publicationYear");
-      const publicationCount = document.getElementById("publicationCount");
-      let allPublications = [];
-      function renderPublications() {
-        if (!publicationList) return;
-        const query = (publicationSearch?.value || "").trim().toLocaleLowerCase();
-        const year = publicationYear?.value || "all";
-        const filtered = allPublications.filter(item => {
-          const haystack = [item.t,item.a,item.j].join(" ").toLocaleLowerCase();
-          return (!query || haystack.includes(query)) && (year === "all" || String(item.y) === year);
-        });
-        publicationList.replaceChildren();
-        if (!filtered.length) {
-          const empty=document.createElement("div"); empty.className="publication-empty";
-          addDualText(empty,"No publications match your search.","مقاله‌ای با معیار جست‌وجوی شما یافت نشد.");
-          publicationList.appendChild(empty);
-        }
-        filtered.forEach(item => {
-          const card=document.createElement("article"); card.className="publication-item";
-          const meta=document.createElement("div"); meta.className="pub-year"; meta.textContent=String(item.y)+(item.j ? " · "+item.j : "");
-          const title=document.createElement("h3"); title.textContent=item.t;
-          const authors=document.createElement("p"); authors.textContent=item.a || "";
-          const details=[item.v ? "Vol. "+item.v : "",item.i ? "Issue "+item.i : "",item.p || ""].filter(Boolean).join(" · ");
-          card.append(meta,title,authors);
-          if(details){const detail=document.createElement("p");detail.textContent=details;card.appendChild(detail);}
-          publicationList.appendChild(card);
-        });
-        if(publicationCount) publicationCount.textContent = body.dataset.lang==="fa" ? "نمایش "+filtered.length+" از "+allPublications.length+" مقاله" : "Showing "+filtered.length+" of "+allPublications.length+" records";
-      }
-      Promise.all(publicationFiles.map(file => fetch(file,{cache:"no-store"}).then(response => {if(!response.ok) throw new Error(file);return response.json();})))
-        .then(chunks => {
-          allPublications=chunks.flat();
-          const years=[...new Set(allPublications.map(item=>item.y))].sort((a,b)=>b-a);
-          years.forEach(y=>{const option=document.createElement("option");option.value=String(y);option.textContent=String(y);publicationYear.appendChild(option);});
-          renderPublications();
-        })
-        .catch(() => { if(publicationList){publicationList.textContent="Publication records could not be loaded. Please try again later."; }});
-      publicationSearch?.addEventListener("input",renderPublications);
-      publicationYear?.addEventListener("change",renderPublications);
       fetch("announcements.json", { cache: "no-store" })
         .then(response => {
           if (!response.ok) throw new Error("Announcements file could not be loaded.");
