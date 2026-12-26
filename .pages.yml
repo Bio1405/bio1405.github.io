@@ -4,6 +4,8 @@ content:
     type: file
     path: announcements.json
     list: true
+    operations:
+      delete: false
     fields:
       - name: date
         label: Publication date
