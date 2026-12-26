@@ -1,0 +1,53 @@
+content:
+  - name: announcements
+    label: Announcements & Events
+    type: file
+    path: announcements.json
+    list: true
+    fields:
+      - name: date
+        label: Publication date
+        type: date
+      - name: type_en
+        label: Category (English)
+        type: select
+        options:
+          values:
+            - Announcement
+            - Conference
+            - Seminar
+            - Webinar
+            - Thesis defense
+            - Research opportunity
+            - Academic news
+            - Other
+      - name: type_fa
+        label: Category (Persian)
+        type: string
+      - name: title_en
+        label: Title (English)
+        type: string
+      - name: title_fa
+        label: Title (Persian)
+        type: string
+      - name: description_en
+        label: Description (English)
+        type: text
+      - name: description_fa
+        label: Description (Persian)
+        type: text
+      - name: location_en
+        label: Location (English)
+        type: string
+      - name: location_fa
+        label: Location (Persian)
+        type: string
+      - name: link
+        label: External link
+        type: string
+      - name: link_label_en
+        label: Link label (English)
+        type: string
+      - name: link_label_fa
+        label: Link label (Persian)
+        type: string
