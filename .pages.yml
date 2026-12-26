@@ -7,7 +7,6 @@ content:
     type: file
     path: announcements.json
     list: true
-    operations: false
     fields:
       - name: date
         label: Publication date
