@@ -1,3 +1,6 @@
+settings:
+  config: false
+
 content:
   - name: announcements
     label: Announcements & Events
